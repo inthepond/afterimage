@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Afterimage — Save to Library",
+  "version": "0.3.0",
+  "description": "Right-click any image to save it to your Afterimage library.",
+  "permissions": ["contextMenus", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

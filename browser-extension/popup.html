@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    width: 280px;
+    padding: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #1a1a1a;
+    color: #eee;
+    margin: 0;
+  }
+  h2 { font-size: 14px; margin: 0 0 8px; }
+  p { font-size: 12px; color: #999; margin: 0 0 12px; }
+  .status { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot.online { background: #4CAF50; }
+  .dot.offline { background: #f44336; }
+  a { color: #7c9cff; text-decoration: none; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h2>Afterimage</h2>
+  <p>Right-click any image to save it to your library.</p>
+  <div class="status" id="status">
+    <div class="dot offline" id="dot"></div>
+    <span id="status-text">Checking server...</span>
+  </div>
+  <br>
+  <a href="http://127.0.0.1:8000" target="_blank">Open Afterimage</a>
+  <script>
+    async function checkStatus() {
+      try {
+        const resp = await fetch("http://127.0.0.1:8000/api/library/status");
+        if (resp.ok) {
+          const data = await resp.json();
+          document.getElementById("dot").className = "dot online";
+          document.getElementById("status-text").textContent =
+            `Connected — ${data.image_count} images`;
+        } else {
+          throw new Error("not ok");
+        }
+      } catch {
+        document.getElementById("dot").className = "dot offline";
+        document.getElementById("status-text").textContent = "Server not running";
+      }
+    }
+    checkStatus();
+  </script>
+</body>
+</html>

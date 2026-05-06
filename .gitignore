@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Afterimage data
+.afterimage/
+
+# Environment
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Brainstorming / agent artifacts
+.superpowers/
+.claude/
+
+# Model cache
+model_cache/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
